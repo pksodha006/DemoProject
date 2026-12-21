@@ -1,0 +1,122 @@
+<template>
+    <lightning-card title="Opportunities Search Server-Side" icon-name="standard:opportunity">
+        <div class="slds-m-around_medium">
+            <div class="slds-grid slds-wrap slds-gap_medium slds-m-bottom_large">
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input 
+                        type="text" 
+                        label="Opportunity Name" 
+                        placeholder="Enter Opportunity Name" 
+                        value={searchOppyName}
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input 
+                        type="date" 
+                        label="Close Date"
+                        date-style="short"
+                        placeholder="Select close date" 
+                        value={searchCloseDate}
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input 
+                        type="number" 
+                        label="Amount" 
+                        placeholder="Enter amount" 
+                        value={searchAmount}
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input 
+                        type="text" 
+                        label="Account Name" 
+                        placeholder="Enter account name" 
+                        value={searchAccountName}
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+            </div>
+            <div class="slds-m-bottom_large">                
+                <template if:true={hasSearched}>
+                    <template if:true={filteredOpportunities.length}>
+                        <lightning-button 
+                            variant="neutral" 
+                            label="Export as CSV" 
+                            onclick={handleOpenExportModal}>
+                        </lightning-button>
+                    </template>
+                </template>
+            </div>
+            <template if:true={hasSearched}>
+                <template if:true={filteredOpportunities.length}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={filteredOpportunities}
+                        columns={columns} 
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                    <div class="slds-align_absolute-center slds-m-top_medium">
+                        <lightning-button label="Previous" onclick={handlePrevious} disabled={isPreviousDisabled}></lightning-button>
+                        <span class="slds-m-horizontal_medium">Page {currentPage} of {totalPages}</span>
+                        <lightning-button label="Next" onclick={handleNext} disabled={isNextDisabled}></lightning-button>
+                    </div>
+                </template>
+                <template if:false={filteredOpportunities.length}>
+                    <div class="slds-text-body_regular slds-text-color_error">
+                        No opportunities found matching your search criteria.
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+
+    <!-- Export Modal -->
+    <template if:true={showExportModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handleCloseExportModal}>
+                        <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
+                        </svg>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Select Columns for CSV Export</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div class="slds-box">
+                        <template for:each={columns} for:item="column">
+                            <div key={column.fieldName} class="slds-m-bottom_small">
+                                <lightning-input 
+                                    type="checkbox" 
+                                    label={column.label}
+                                    checked={column.selected}
+                                    onchange={handleExportColumnSelection}
+                                    data-field={column.fieldName}>
+                                </lightning-input>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button 
+                        variant="neutral" 
+                        label="Cancel" 
+                        onclick={handleCloseExportModal}>
+                    </lightning-button>
+                    <lightning-button 
+                        variant="brand" 
+                        label="Export" 
+                        onclick={saveExportCSV}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+        
+</template>

@@ -1,0 +1,25 @@
+<template>
+    <div class="slds-m-top_medium slds-m-bottom_x-medium">
+                
+        <div class="slds-p-around_medium lgc-bg">
+            <lightning-input type="text" label="Employee Name" name="EmployeeName" value={employeee.employeeName} onchange={handleChangeEvent}></lightning-input>
+        </div>
+    </div>
+    <div class="slds-m-top_medium slds-m-bottom_x-medium">                
+        <div class="slds-p-around_medium lgc-bg">
+            <lightning-input type="date" label="Enter a Birth Date" name="BirthDate" value={employeee.birthDate} onchange={handleChangeEvent}></lightning-input>
+        </div>
+    </div>
+    <div class="slds-m-top_medium slds-m-bottom_x-medium">
+                
+        <div class="slds-p-around_medium lgc-bg">
+            <lightning-input type="number" label="Salary" name="Salary" value={employeee.salary} onchange={handleChangeEvent}></lightning-input>
+        </div>
+    </div>
+    <div class="slds-m-top_medium slds-m-bottom_x-medium">
+                
+        <div class="slds-p-around_medium lgc-bg">
+            <lightning-combobox label="Department" name="DepartmentId" value={employeee.departmentId} onchange={handleChangeEvent} options={departments}></lightning-combobox>
+        </div>
+    </div>
+</template>

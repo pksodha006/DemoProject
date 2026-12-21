@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Oppy Search with server side Functionality</description>
+    <label>Opportunity Server Search</label>
+    <lwcComponent>oppySearchServerSide</lwcComponent>
+    <motif>Custom32: Factory</motif>
+</CustomTab>

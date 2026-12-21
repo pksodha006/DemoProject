@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DownLoad_Log_List</fullName>
+    <columns>IP_Address__c</columns>
+    <columns>Downloaded_By__c</columns>
+    <columns>Search_Criteria__c</columns>
+    <columns>File_Name_Url__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Mine</filterScope>
+    <label>DownLoad Log List</label>
+</ListView>

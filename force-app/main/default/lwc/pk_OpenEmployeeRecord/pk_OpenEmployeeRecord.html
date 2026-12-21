@@ -1,0 +1,14 @@
+<template>
+    <!--<lightning-button label="Open Employee Page" title="Non-primary action" onclick={handleClickEmployeePage} class="slds-m-left_x-small"></lightning-button>-->
+
+    <lightning-card title="Employee List">
+        <lightning-datatable
+            data={employeeList} 
+            columns={columns} 
+            key-field ="Id"
+            hide-checkbox-column
+            show-row-number-column 
+        >
+        </lightning-datatable>
+    </lightning-card>
+</template>
